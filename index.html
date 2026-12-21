@@ -90,6 +90,14 @@
       text-align: right; outline: none; font-variant-numeric: tabular-nums;
     }
 
+    .auto-tip-strip {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(245, 158, 11, 0.10); border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 8px; padding: 6px 10px; margin-bottom: 10px;
+      font-size: 0.72rem; color: #cbd5e1;
+    }
+    .auto-tip-val { font-weight: 800; color: #fbbf24; font-variant-numeric: tabular-nums; }
+
     .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 
     .edit-banner {
@@ -181,7 +189,7 @@
     <span class="pill">Base ₱55</span>
   </div>
 
-  <!-- Distance, Pickup, Add-on, Item Cost, Tip & Payment -->
+  <!-- Distance, Pickup, Add-on, Item Cost, They Paid & Payment -->
   <div class="card">
     <div class="card-top">
       <span class="card-title">Trip Quote</span>
@@ -220,9 +228,14 @@
         <input id="itemCostInput" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
       </div>
       <div class="field-wrap">
-        <label for="tipInput">Tip (₱)</label>
-        <input id="tipInput" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
+        <label for="theyPaidInput">They Paid (₱)</label>
+        <input id="theyPaidInput" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
       </div>
+    </div>
+
+    <div class="auto-tip-strip">
+      <span id="autoTipFormula">Auto Tip = They Paid − (Fare + Item)</span>
+      <span id="autoTipVal" class="auto-tip-val">₱0</span>
     </div>
 
     <span class="sub-label">Payment Method</span>
@@ -317,7 +330,7 @@
         pickupFee: 0,
         customAddon: 0,
         itemCost: 0,
-        tip: 0,
+        theyPaid: null, // null when empty
         paymentMethod: 'cash',
         editingIdx: null,
         gasPrice: 63,
@@ -414,11 +427,11 @@
         state.pickupFee = 0;
         state.customAddon = 0;
         state.itemCost = 0;
-        state.tip = 0;
+        state.theyPaid = null;
         el('distInput').value = '0';
         el('customAddon').value = '';
         el('itemCostInput').value = '';
-        el('tipInput').value = '';
+        el('theyPaidInput').value = '';
         el('cashInput').value = '';
         setPickupUI(0);
         setPaymentUI('cash');
@@ -436,10 +449,11 @@
         const distFee = Math.round((t1 * TIER1_RATE) + (t2 * TIER2_RATE));
         const addonFee = Math.round(state.customAddon);
         const itemCost = Math.round(state.itemCost);
-        const tipFee = Math.round(state.tip);
         const fare = Math.round(BASE_FARE + distFee + state.pickupFee + addonFee);
         const collectTotal = fare + itemCost;
-        return { km, base: BASE_FARE, distFee, pickupFee: state.pickupFee, addonFee, itemCost, tipFee, fare, collectTotal };
+        const rawTip = state.theyPaid !== null ? Math.round(state.theyPaid - collectTotal) : 0;
+        const tipFee = state.theyPaid !== null ? Math.max(0, rawTip) : 0;
+        return { km, base: BASE_FARE, distFee, pickupFee: state.pickupFee, addonFee, itemCost, tipFee, rawTip, fare, collectTotal };
       }
 
       function renderFare(syncInput = false) {
@@ -457,6 +471,23 @@
         if (f.addonFee > 0) parts.push(`Add-on +₱${f.addonFee}`);
         if (f.tipFee > 0) parts.push(`Tip +₱${f.tipFee}`);
         el('heroBreakdown').textContent = parts.join(' • ');
+
+        // Update auto-tip preview strip
+        const tipValEl = el('autoTipVal');
+        const tipFormulaEl = el('autoTipFormula');
+        if (state.theyPaid === null) {
+          tipFormulaEl.textContent = 'Auto Tip = They Paid − (Fare + Item)';
+          tipValEl.textContent = '₱0';
+          tipValEl.className = 'auto-tip-val';
+        } else if (f.rawTip >= 0) {
+          tipFormulaEl.textContent = `₱${Math.round(state.theyPaid)} − ₱${f.collectTotal}`;
+          tipValEl.textContent = `+₱${f.tipFee} tip`;
+          tipValEl.className = 'auto-tip-val green';
+        } else {
+          tipFormulaEl.textContent = `Short by ₱${Math.abs(f.rawTip)}`;
+          tipValEl.textContent = '₱0 tip';
+          tipValEl.className = 'auto-tip-val red';
+        }
 
         updateChange();
       }
@@ -559,11 +590,14 @@
           state.pickupFee = Number(trip.pickupFee) || 0;
           state.customAddon = Number(trip.addonFee) || 0;
           state.itemCost = Number(trip.itemCost) || 0;
-          state.tip = Number(trip.tip) || 0;
+          const savedTip = Number(trip.tip) || 0;
+          const savedTotalPaid = (Number(trip.fare) || 0) + (Number(trip.itemCost) || 0) + savedTip;
+          state.theyPaid = savedTip > 0 ? savedTotalPaid : null;
+
           el('distInput').value = state.distanceKm > 0 ? String(Number(state.distanceKm.toFixed(2))) : '0';
           el('customAddon').value = state.customAddon > 0 ? String(state.customAddon) : '';
           el('itemCostInput').value = state.itemCost > 0 ? String(state.itemCost) : '';
-          el('tipInput').value = state.tip > 0 ? String(state.tip) : '';
+          el('theyPaidInput').value = state.theyPaid !== null ? String(state.theyPaid) : '';
           setPickupUI(state.pickupFee);
           setPaymentUI(trip.paymentMethod || 'cash');
           setEditMode(idx);
@@ -617,7 +651,11 @@
 
       el('customAddon').addEventListener('input', (e) => { state.customAddon = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
       el('itemCostInput').addEventListener('input', (e) => { state.itemCost = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
-      el('tipInput').addEventListener('input', (e) => { state.tip = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
+      el('theyPaidInput').addEventListener('input', (e) => {
+        const raw = e.target.value.trim();
+        state.theyPaid = raw === '' ? null : Math.max(0, parseDecimal(raw));
+        renderFare(false);
+      });
 
       el('btnSaveTrip').addEventListener('click', () => {
         const f = calculateFare();
@@ -645,9 +683,9 @@
         }
 
         state.itemCost = 0;
-        state.tip = 0;
+        state.theyPaid = null;
         el('itemCostInput').value = '';
-        el('tipInput').value = '';
+        el('theyPaidInput').value = '';
         el('cashInput').value = '';
         saveState();
         renderShiftLog();
