@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2-Wheel Fare Meter</title>
   <meta name="theme-color" content="#0b1120" />
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #0b1120;
@@ -45,9 +46,9 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 13px; padding: 12px; margin-bottom: 10px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
     .card-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .btn-group { display: flex; gap: 5px; }
+    .btn-group { display: flex; gap: 5px; flex-wrap: wrap; }
 
     .green { color: #34d399; }
     .blue { color: #38bdf8; }
@@ -141,6 +142,8 @@
       width: 100%; background: #0b1120; border: 1px solid #334155; border-radius: 7px;
       color: #fff; padding: 5px 8px; font-size: 0.82rem; font-weight: 700; outline: none;
     }
+
+    .backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
 
     .log-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .log-item {
@@ -309,6 +312,13 @@
         <input id="kmPerL" type="text" inputmode="decimal" value="45" />
       </div>
     </div>
+
+    <div class="backup-row">
+      <button id="btnExportBackup" class="btn-muted btn-xs">Export Backup (.json)</button>
+      <button id="btnImportBackup" class="btn-muted btn-xs">Restore Backup</button>
+      <input id="importFileInput" type="file" accept="application/json,.json" style="display:none" />
+    </div>
+
     <div id="logList" class="log-list">
       <div class="log-empty">No trips saved today yet.</div>
     </div>
@@ -324,13 +334,14 @@
       const TIER1_RATE = 10;
       const TIER2_RATE = 15;
       const STORAGE_KEY = 'fare_meter_simple_v3';
+      const QUOTE_KEY = 'fare_meter_quote_v1';
 
       const state = {
         distanceKm: 0,
         pickupFee: 0,
         customAddon: 0,
         itemCost: 0,
-        theyPaid: null, // null when empty
+        theyPaid: null,
         paymentMethod: 'cash',
         editingIdx: null,
         gasPrice: 63,
@@ -365,6 +376,39 @@
           kmPerL: state.kmPerL,
           trips: state.trips
         }));
+      }
+
+      function saveQuote() {
+        try {
+          localStorage.setItem(QUOTE_KEY, JSON.stringify({
+            distanceKm: state.distanceKm,
+            pickupFee: state.pickupFee,
+            customAddon: state.customAddon,
+            itemCost: state.itemCost,
+            theyPaid: state.theyPaid,
+            paymentMethod: state.paymentMethod,
+            cashInput: el('cashInput').value
+          }));
+        } catch {}
+      }
+
+      function loadQuote() {
+        try {
+          const q = JSON.parse(localStorage.getItem(QUOTE_KEY) || 'null');
+          if (!q) return;
+          state.distanceKm = Math.max(0, Number(q.distanceKm) || 0);
+          state.pickupFee = Number(q.pickupFee) || 0;
+          state.customAddon = Math.max(0, Number(q.customAddon) || 0);
+          state.itemCost = Math.max(0, Number(q.itemCost) || 0);
+          state.theyPaid = q.theyPaid === null || q.theyPaid === undefined ? null : Math.max(0, Number(q.theyPaid) || 0);
+          el('distInput').value = state.distanceKm > 0 ? String(Number(state.distanceKm.toFixed(2))) : '0';
+          el('customAddon').value = state.customAddon > 0 ? String(state.customAddon) : '';
+          el('itemCostInput').value = state.itemCost > 0 ? String(state.itemCost) : '';
+          el('theyPaidInput').value = state.theyPaid !== null ? String(state.theyPaid) : '';
+          el('cashInput').value = typeof q.cashInput === 'string' ? q.cashInput : '';
+          setPickupUI(state.pickupFee);
+          setPaymentUI(q.paymentMethod || 'cash');
+        } catch {}
       }
 
       function showToast(msg) {
@@ -436,6 +480,7 @@
         setPickupUI(0);
         setPaymentUI('cash');
         if (state.editingIdx !== null) setEditMode(null);
+        saveQuote();
         renderFare(false);
       }
 
@@ -472,7 +517,6 @@
         if (f.tipFee > 0) parts.push(`Tip +₱${f.tipFee}`);
         el('heroBreakdown').textContent = parts.join(' • ');
 
-        // Update auto-tip preview strip
         const tipValEl = el('autoTipVal');
         const tipFormulaEl = el('autoTipFormula');
         if (state.theyPaid === null) {
@@ -601,6 +645,7 @@
           setPickupUI(state.pickupFee);
           setPaymentUI(trip.paymentMethod || 'cash');
           setEditMode(idx);
+          saveQuote();
           renderFare(false);
           window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
@@ -632,28 +677,33 @@
         clearQuote();
       });
 
-      el('btnMinus').addEventListener('click', () => { state.distanceKm = Math.max(0, Number((state.distanceKm - 0.5).toFixed(2))); renderFare(true); });
-      el('btnPlus').addEventListener('click', () => { state.distanceKm = Number((state.distanceKm + 0.5).toFixed(2)); renderFare(true); });
-      el('distInput').addEventListener('input', (e) => { state.distanceKm = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
-      el('distInput').addEventListener('blur', () => renderFare(true));
+      el('btnMinus').addEventListener('click', () => { state.distanceKm = Math.max(0, Number((state.distanceKm - 0.5).toFixed(2))); saveQuote(); renderFare(true); });
+      el('btnPlus').addEventListener('click', () => { state.distanceKm = Number((state.distanceKm + 0.5).toFixed(2)); saveQuote(); renderFare(true); });
+      el('distInput').addEventListener('input', (e) => { state.distanceKm = Math.max(0, parseDecimal(e.target.value)); saveQuote(); renderFare(false); });
+      el('distInput').addEventListener('blur', () => { saveQuote(); renderFare(true); });
 
       document.querySelectorAll('#pickupChips .chip').forEach(btn => {
         btn.addEventListener('click', () => {
           state.pickupFee = parseInt(btn.dataset.fee, 10) || 0;
           setPickupUI(state.pickupFee);
+          saveQuote();
           renderFare(false);
         });
       });
 
       document.querySelectorAll('#payChips .chip').forEach(btn => {
-        btn.addEventListener('click', () => setPaymentUI(btn.dataset.pay));
+        btn.addEventListener('click', () => {
+          setPaymentUI(btn.dataset.pay);
+          saveQuote();
+        });
       });
 
-      el('customAddon').addEventListener('input', (e) => { state.customAddon = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
-      el('itemCostInput').addEventListener('input', (e) => { state.itemCost = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
+      el('customAddon').addEventListener('input', (e) => { state.customAddon = Math.max(0, parseDecimal(e.target.value)); saveQuote(); renderFare(false); });
+      el('itemCostInput').addEventListener('input', (e) => { state.itemCost = Math.max(0, parseDecimal(e.target.value)); saveQuote(); renderFare(false); });
       el('theyPaidInput').addEventListener('input', (e) => {
         const raw = e.target.value.trim();
         state.theyPaid = raw === '' ? null : Math.max(0, parseDecimal(raw));
+        saveQuote();
         renderFare(false);
       });
 
@@ -688,6 +738,7 @@
         el('theyPaidInput').value = '';
         el('cashInput').value = '';
         saveState();
+        saveQuote();
         renderShiftLog();
         renderFare(false);
       });
@@ -726,10 +777,63 @@
         else showToast('Copy blocked by browser');
       });
 
-      el('cashInput').addEventListener('input', updateChange);
+      // JSON Backup Export
+      el('btnExportBackup').addEventListener('click', () => {
+        const payload = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          gasPrice: state.gasPrice,
+          kmPerL: state.kmPerL,
+          trips: state.trips
+        }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `fare-meter-backup-${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Backup downloaded');
+      });
+
+      // JSON Backup Restore
+      el('btnImportBackup').addEventListener('click', () => {
+        el('importFileInput').value = '';
+        el('importFileInput').click();
+      });
+
+      el('importFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            if (!Array.isArray(parsed.trips)) throw new Error('Invalid format');
+            if (!confirm(`Restore ${parsed.trips.length} trips from backup? This will replace your current shift log.`)) return;
+            state.trips = parsed.trips;
+            if (typeof parsed.gasPrice === 'number') state.gasPrice = parsed.gasPrice;
+            if (typeof parsed.kmPerL === 'number') state.kmPerL = parsed.kmPerL;
+            el('gasPrice').value = state.gasPrice;
+            el('kmPerL').value = state.kmPerL;
+            setEditMode(null);
+            saveState();
+            renderShiftLog();
+            showToast('Backup restored!');
+          } catch {
+            showToast('Invalid backup file');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      el('cashInput').addEventListener('input', () => { saveQuote(); updateChange(); });
       document.querySelectorAll('.quick-cash button').forEach(btn => {
         btn.addEventListener('click', () => {
           el('cashInput').value = btn.dataset.cash === 'exact' ? calculateFare().collectTotal : btn.dataset.cash;
+          saveQuote();
           updateChange();
         });
       });
@@ -746,9 +850,13 @@
         }
       });
 
-      window.addEventListener('pagehide', saveState);
+      window.addEventListener('pagehide', () => {
+        saveState();
+        saveQuote();
+      });
 
       loadState();
+      loadQuote();
       renderFare(true);
       renderShiftLog();
     })();
