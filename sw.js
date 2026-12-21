@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fare-meter-v1';
+const CACHE_NAME = 'fare-meter-v3';
 const FILES = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
