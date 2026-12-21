@@ -28,89 +28,32 @@
       margin: 0 auto;
     }
 
-    /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1rem;
-    }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1rem; }
     .brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #022c22;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.78rem;
+      width: 28px; height: 28px; border-radius: 8px;
+      background: var(--accent); color: #022c22;
+      display: grid; place-items: center; font-weight: 900; font-size: 0.78rem;
     }
     .pill {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3);
     }
 
-    /* Cards */
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px;
-      margin-bottom: 9px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 13px; padding: 11px; margin-bottom: 9px;
     }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .card-title {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .card-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    /* GPS Badge & Metrics */
-    .gps-badge {
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #1e293b;
-      color: #cbd5e1;
-    }
+    .gps-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #1e293b; color: #cbd5e1; }
     .gps-badge.active { background: rgba(16, 185, 129, 0.2); color: #34d399; }
     .gps-badge.paused { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
     .gps-badge.error { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
 
-    .metrics-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .metric-box {
-      background: #0b1120;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 7px;
-      text-align: center;
-    }
+    .metrics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+    .metric-box { background: #0b1120; border: 1px solid var(--border); border-radius: 9px; padding: 7px; text-align: center; }
     .metric-label { font-size: 0.62rem; color: var(--muted); font-weight: 600; }
     .metric-val { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
     .green { color: #34d399; }
@@ -118,31 +61,15 @@
     .red { color: #f87171; }
 
     .gps-msg {
-      font-size: 0.72rem;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      border-radius: 8px;
-      padding: 6px 8px;
-      margin-bottom: 8px;
-      display: none;
+      font-size: 0.72rem; color: #fca5a5; background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px;
+      padding: 6px 8px; margin-bottom: 8px; display: none;
     }
-    .wake-line {
-      font-size: 0.66rem;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 7px;
-    }
+    .wake-line { font-size: 0.66rem; color: var(--muted); text-align: center; margin-bottom: 7px; }
 
-    /* Buttons */
     button {
-      font-family: inherit;
-      font-weight: 700;
-      border: none;
-      border-radius: 9px;
-      cursor: pointer;
-      padding: 9px 8px;
-      font-size: 0.82rem;
+      font-family: inherit; font-weight: 700; border: none; border-radius: 9px;
+      cursor: pointer; padding: 9px 8px; font-size: 0.82rem;
     }
     button:active { transform: scale(0.97); }
     .btn-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
@@ -151,106 +78,34 @@
     .btn-end { background: var(--danger); color: #fff; }
     .btn-muted { background: #263348; color: #f1f5f9; }
 
-    /* Distance Row */
-    .dist-row {
-      display: grid;
-      grid-template-columns: 44px 1fr 44px;
-      gap: 7px;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .btn-step {
-      background: #1e293b;
-      color: #fff;
-      font-size: 1.25rem;
-      height: 42px;
-      padding: 0;
-    }
+    .dist-row { display: grid; grid-template-columns: 44px 1fr 44px; gap: 7px; align-items: center; margin-bottom: 10px; }
+    .btn-step { background: #1e293b; color: #fff; font-size: 1.25rem; height: 42px; padding: 0; }
     .dist-wrap {
-      display: flex;
-      align-items: center;
-      background: #0b1120;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      height: 42px;
-      padding: 0 12px;
+      display: flex; align-items: center; background: #0b1120;
+      border: 1px solid #334155; border-radius: 9px; height: 42px; padding: 0 12px;
     }
     .dist-wrap input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-size: 1.3rem;
-      font-weight: 800;
-      text-align: center;
-      outline: none;
-      font-variant-numeric: tabular-nums;
+      width: 100%; background: transparent; border: none; color: #fff;
+      font-size: 1.3rem; font-weight: 800; text-align: center; outline: none; font-variant-numeric: tabular-nums;
     }
     .dist-unit { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
 
-    .sub-label {
-      display: block;
-      font-size: 0.68rem;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
+    .sub-label { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .chips-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .chip { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 7px 5px; font-size: 0.72rem; border-radius: 8px; text-align: center; }
+    .chip.active { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: var(--accent); }
 
-    /* Compact Chips */
-    .chips-4 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .chip {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      padding: 7px 5px;
-      font-size: 0.72rem;
-      border-radius: 8px;
-      text-align: center;
-    }
-    .chip.active {
-      background: rgba(16, 185, 129, 0.18);
-      color: #6ee7b7;
-      border-color: var(--accent);
-    }
-
-    .addon-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    .addon-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .addon-input {
-      width: 120px;
-      background: #0b1120;
-      border: 1px solid #334155;
-      border-radius: 8px;
-      color: #fff;
-      padding: 7px 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      text-align: right;
-      outline: none;
-      font-variant-numeric: tabular-nums;
+      width: 120px; background: #0b1120; border: 1px solid #334155; border-radius: 8px;
+      color: #fff; padding: 7px 10px; font-size: 0.9rem; font-weight: 700;
+      text-align: right; outline: none; font-variant-numeric: tabular-nums;
     }
 
-    /* Small Total Fare Bar */
     .fare-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: linear-gradient(135deg, #064e3b, #0f172a);
-      border: 1.5px solid var(--accent);
-      border-radius: 13px;
-      padding: 10px 12px;
-      margin-bottom: 9px;
+      border: 1.5px solid var(--accent); border-radius: 13px; padding: 10px 12px; margin-bottom: 9px;
     }
     .fare-left { min-width: 0; }
     .fare-label { font-size: 0.65rem; font-weight: 700; color: #6ee7b7; letter-spacing: 0.04em; }
@@ -258,120 +113,44 @@
     .fare-sub { font-size: 0.68rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .fare-bar .btn-start { padding: 10px 18px; font-size: 0.84rem; flex-shrink: 0; }
 
-    /* Change Calculator */
-    .cash-row {
-      display: grid;
-      grid-template-columns: 1fr 110px;
-      gap: 8px;
-      align-items: center;
-      margin-bottom: 7px;
-    }
+    .cash-row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 7px; }
     .cash-input {
-      width: 100%;
-      background: #0b1120;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: 800;
-      padding: 8px 10px;
-      outline: none;
-      font-variant-numeric: tabular-nums;
+      width: 100%; background: #0b1120; border: 1px solid #334155; border-radius: 9px;
+      color: #fff; font-size: 1.05rem; font-weight: 800; padding: 8px 10px; outline: none; font-variant-numeric: tabular-nums;
     }
-    .change-box {
-      background: #0b1120;
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 5px 8px;
-      text-align: right;
-    }
+    .change-box { background: #0b1120; border: 1px solid var(--border); border-radius: 9px; padding: 5px 8px; text-align: right; }
     .change-label { font-size: 0.62rem; color: var(--muted); font-weight: 700; }
     .change-val { font-size: 1.1rem; font-weight: 900; font-variant-numeric: tabular-nums; }
 
-    .quick-cash {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-    }
-    .quick-cash button {
-      background: #1e293b;
-      color: #e2e8f0;
-      font-size: 0.72rem;
-      padding: 6px 2px;
-      border-radius: 7px;
-      border: 1px solid #334155;
-    }
+    .quick-cash { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .quick-cash button { background: #1e293b; color: #e2e8f0; font-size: 0.72rem; padding: 6px 2px; border-radius: 7px; border: 1px solid #334155; }
 
-    /* Shift Log */
-    .shift-summary {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      margin-bottom: 8px;
-    }
-    .sum-box {
-      background: #0b1120;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 2px;
-      text-align: center;
-    }
+    .shift-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    .sum-box { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 6px 2px; text-align: center; }
     .sum-label { font-size: 0.58rem; color: var(--muted); font-weight: 700; }
     .sum-val { font-size: 0.88rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
 
-    .gas-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 8px;
-    }
+    .gas-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
     .mini-wrap label { display: block; font-size: 0.64rem; color: var(--muted); margin-bottom: 2px; font-weight: 600; }
     .mini-wrap input {
-      width: 100%;
-      background: #0b1120;
-      border: 1px solid #334155;
-      border-radius: 7px;
-      color: #fff;
-      padding: 5px 8px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      outline: none;
+      width: 100%; background: #0b1120; border: 1px solid #334155; border-radius: 7px;
+      color: #fff; padding: 5px 8px; font-size: 0.82rem; font-weight: 700; outline: none;
     }
 
-    .log-list {
-      max-height: 150px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .log-list { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .log-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #0b1120;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 0.76rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0b1120; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 9px; font-size: 0.76rem;
     }
     .log-meta { color: var(--muted); font-size: 0.66rem; }
     .log-fare { font-weight: 800; color: #34d399; font-size: 0.86rem; }
     .log-empty { text-align: center; color: var(--muted); font-size: 0.74rem; padding: 8px 0; }
 
     .toast {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--accent);
-      color: #022c22;
-      font-weight: 800;
-      font-size: 0.8rem;
-      padding: 8px 14px;
-      border-radius: 999px;
-      display: none;
-      z-index: 100;
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #022c22; font-weight: 800; font-size: 0.8rem;
+      padding: 8px 14px; border-radius: 999px; display: none; z-index: 100;
     }
   </style>
 </head>
@@ -385,7 +164,6 @@
     <span class="pill">Base ₱55</span>
   </div>
 
-  <!-- GPS Trip Meter -->
   <div class="card">
     <div class="card-top">
       <span class="card-title">GPS Trip Meter</span>
@@ -410,7 +188,6 @@
     </div>
   </div>
 
-  <!-- Distance, Pickup & Add-on Input -->
   <div class="card">
     <div class="dist-row">
       <button id="btnMinus" class="btn-step">−</button>
@@ -423,10 +200,10 @@
 
     <span class="sub-label">Pickup Distance</span>
     <div class="chips-4" id="pickupChips">
-      <button class="chip active" data-fee="0" data-label="0–2.5 km">0–2.5 km (₱0)</button>
-      <button class="chip" data-fee="20" data-label="2.6–4 km">2.6–4 km (+₱20)</button>
-      <button class="chip" data-fee="30" data-label="4.1–5 km">4.1–5 km (+₱30)</button>
-      <button class="chip" data-fee="40" data-label="5+ km">5+ km (+₱40)</button>
+      <button class="chip active" data-fee="0">0–2.5 km (₱0)</button>
+      <button class="chip" data-fee="20">2.6–4 km (+₱20)</button>
+      <button class="chip" data-fee="30">4.1–5 km (+₱30)</button>
+      <button class="chip" data-fee="40">5+ km (+₱40)</button>
     </div>
 
     <div class="addon-row">
@@ -435,7 +212,6 @@
     </div>
   </div>
 
-  <!-- Compact Total Fare Bar -->
   <div class="fare-bar">
     <div class="fare-left">
       <div class="fare-label" id="heroDistLabel">TOTAL FARE • 0.0 KM</div>
@@ -445,7 +221,6 @@
     <button id="btnSaveTrip" class="btn-start">Save</button>
   </div>
 
-  <!-- Change Calculator -->
   <div class="card">
     <div class="card-top">
       <span class="card-title">Change Calculator</span>
@@ -466,7 +241,6 @@
     </div>
   </div>
 
-  <!-- Daily Shift Log -->
   <div class="card">
     <div class="card-top">
       <span class="card-title">Shift Log</span>
@@ -503,6 +277,7 @@
       const TIER1_RATE = 10;
       const TIER2_RATE = 15;
       const STORAGE_KEY = 'fare_meter_simple_v3';
+      const GPS_KEY = 'fare_meter_active_gps_v1';
 
       const state = {
         distanceKm: 0,
@@ -515,6 +290,7 @@
 
       let watchId = null, timerId = null, gpsStatus = 'idle';
       let gpsDistanceKm = 0, lastCoord = null, elapsedSec = 0, wakeLock = null;
+      let startTimestamp = null;
 
       const el = (id) => document.getElementById(id);
 
@@ -543,11 +319,39 @@
         }));
       }
 
+      function saveGpsState() {
+        localStorage.setItem(GPS_KEY, JSON.stringify({
+          gpsStatus, gpsDistanceKm, lastCoord, elapsedSec, startTimestamp
+        }));
+      }
+
+      function restoreGpsState() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(GPS_KEY) || 'null');
+          if (!saved || saved.gpsStatus === 'idle') return;
+          gpsDistanceKm = Number(saved.gpsDistanceKm) || 0;
+          lastCoord = saved.lastCoord || null;
+          elapsedSec = Number(saved.elapsedSec) || 0;
+          startTimestamp = saved.startTimestamp || null;
+
+          if (saved.gpsStatus === 'running') {
+            if (startTimestamp) {
+              elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
+            }
+            startGps(true);
+            showToast('Recovered active trip!');
+          } else if (saved.gpsStatus === 'paused') {
+            gpsStatus = 'paused';
+            updateGpsUI();
+          }
+        } catch {}
+      }
+
       function showToast(msg) {
         const t = el('toast');
         t.textContent = msg;
         t.style.display = 'block';
-        setTimeout(() => { t.style.display = 'none'; }, 1800);
+        setTimeout(() => { t.style.display = 'none'; }, 2000);
       }
 
       function calculateFare() {
@@ -630,7 +434,6 @@
         }).join('');
       }
 
-      // Wake Lock
       async function requestWakeLock() {
         if (!('wakeLock' in navigator)) { el('wakeStatus').textContent = 'Wake Lock: Not supported'; return; }
         try {
@@ -645,7 +448,6 @@
         el('wakeStatus').textContent = 'Wake Lock: Off';
       }
 
-      // GPS
       function haversineKm(lat1, lon1, lat2, lon2) {
         const R = 6371;
         const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -671,7 +473,23 @@
           btn.textContent = 'Start'; btn.className = 'btn-start';
         }
       }
-      function startGps() {
+
+      function handlePosition(pos) {
+        if (gpsStatus !== 'running') return;
+        const { latitude, longitude, accuracy } = pos.coords;
+        if (accuracy > 60) return;
+        if (lastCoord) {
+          const d = haversineKm(lastCoord.lat, lastCoord.lon, latitude, longitude);
+          if (d >= 0.008 && d < 15) {
+            gpsDistanceKm += d;
+            el('gpsDist').textContent = `${gpsDistanceKm.toFixed(2)} km`;
+          }
+        }
+        lastCoord = { lat: latitude, lon: longitude };
+        saveGpsState();
+      }
+
+      function startGps(isResume = false) {
         if (!navigator.geolocation) {
           el('gpsMsg').textContent = 'GPS not supported in this browser.';
           el('gpsMsg').style.display = 'block';
@@ -679,23 +497,23 @@
         }
         el('gpsMsg').style.display = 'none';
         gpsStatus = 'running';
+        // Shift startTimestamp so paused duration isn't counted
+        if (!isResume || !startTimestamp) {
+          startTimestamp = Date.now() - (elapsedSec * 1000);
+        }
         requestWakeLock();
         updateGpsUI();
-        timerId = setInterval(() => { elapsedSec++; el('gpsTimer').textContent = formatTime(elapsedSec); }, 1000);
+        saveGpsState();
+
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
+          el('gpsTimer').textContent = formatTime(elapsedSec);
+        }, 1000);
+
+        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
         watchId = navigator.geolocation.watchPosition(
-          (pos) => {
-            if (gpsStatus !== 'running') return;
-            const { latitude, longitude, accuracy } = pos.coords;
-            if (accuracy > 60) return;
-            if (lastCoord) {
-              const d = haversineKm(lastCoord.lat, lastCoord.lon, latitude, longitude);
-              if (d >= 0.008 && d < 0.2) {
-                gpsDistanceKm += d;
-                el('gpsDist').textContent = `${gpsDistanceKm.toFixed(2)} km`;
-              }
-            }
-            lastCoord = { lat: latitude, lon: longitude };
-          },
+          handlePosition,
           (err) => {
             el('gpsBadge').textContent = 'Error'; el('gpsBadge').className = 'gps-badge error';
             el('gpsMsg').textContent = err.message || 'Location permission denied.';
@@ -704,22 +522,49 @@
           { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
         );
       }
+
       function pauseGps() {
+        if (gpsStatus === 'running' && startTimestamp) {
+          elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
+        }
         gpsStatus = 'paused';
+        startTimestamp = null;
         clearInterval(timerId);
         if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-        lastCoord = null;
+        watchId = null;
         releaseWakeLock();
         updateGpsUI();
+        saveGpsState();
       }
+
       function resetGps() {
-        pauseGps();
-        gpsStatus = 'idle'; gpsDistanceKm = 0; elapsedSec = 0;
+        clearInterval(timerId);
+        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+        watchId = null;
+        gpsStatus = 'idle';
+        gpsDistanceKm = 0;
+        elapsedSec = 0;
+        lastCoord = null;
+        startTimestamp = null;
+        localStorage.removeItem(GPS_KEY);
+        releaseWakeLock();
         el('gpsMsg').style.display = 'none';
         updateGpsUI();
       }
 
-      // Events
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && gpsStatus === 'running') {
+          requestWakeLock();
+          if (startTimestamp) {
+            elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
+            el('gpsTimer').textContent = formatTime(elapsedSec);
+          }
+          navigator.geolocation.getCurrentPosition(handlePosition, () => {}, {
+            enableHighAccuracy: true, maximumAge: 0, timeout: 10000
+          });
+        }
+      });
+
       el('btnStartPause').addEventListener('click', () => gpsStatus === 'running' ? pauseGps() : startGps());
       el('btnEnd').addEventListener('click', () => {
         if (gpsDistanceKm > 0) {
@@ -784,6 +629,7 @@
       updateGpsUI();
       renderFare(true);
       renderShiftLog();
+      restoreGpsState();
     })();
   </script>
   <script>
