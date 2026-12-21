@@ -13,7 +13,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
-      --warn: #f59e0b;
       --danger: #ef4444;
     }
 
@@ -23,7 +22,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 10px 12px 32px;
+      padding: 12px 12px 32px;
       max-width: 460px;
       margin: 0 auto;
     }
@@ -42,43 +41,24 @@
 
     .card {
       background: var(--card); border: 1px solid var(--border);
-      border-radius: 13px; padding: 11px; margin-bottom: 9px;
+      border-radius: 13px; padding: 12px; margin-bottom: 10px;
     }
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .card-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 
-    .gps-badge { font-size: 0.68rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #1e293b; color: #cbd5e1; }
-    .gps-badge.active { background: rgba(16, 185, 129, 0.2); color: #34d399; }
-    .gps-badge.paused { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-    .gps-badge.error { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
-
-    .metrics-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
-    .metric-box { background: #0b1120; border: 1px solid var(--border); border-radius: 9px; padding: 7px; text-align: center; }
-    .metric-label { font-size: 0.62rem; color: var(--muted); font-weight: 600; }
-    .metric-val { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
     .green { color: #34d399; }
     .amber { color: #fbbf24; }
     .red { color: #f87171; }
-
-    .gps-msg {
-      font-size: 0.72rem; color: #fca5a5; background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.3); border-radius: 8px;
-      padding: 6px 8px; margin-bottom: 8px; display: none;
-    }
-    .wake-line { font-size: 0.66rem; color: var(--muted); text-align: center; margin-bottom: 7px; }
 
     button {
       font-family: inherit; font-weight: 700; border: none; border-radius: 9px;
       cursor: pointer; padding: 9px 8px; font-size: 0.82rem;
     }
     button:active { transform: scale(0.97); }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .btn-start { background: var(--accent); color: #022c22; }
-    .btn-pause { background: var(--warn); color: #1c1917; }
-    .btn-end { background: var(--danger); color: #fff; }
     .btn-muted { background: #263348; color: #f1f5f9; }
 
-    .dist-row { display: grid; grid-template-columns: 44px 1fr 44px; gap: 7px; align-items: center; margin-bottom: 10px; }
+    .dist-row { display: grid; grid-template-columns: 44px 1fr 44px; gap: 7px; align-items: center; margin-bottom: 11px; }
     .btn-step { background: #1e293b; color: #fff; font-size: 1.25rem; height: 42px; padding: 0; }
     .dist-wrap {
       display: flex; align-items: center; background: #0b1120;
@@ -91,27 +71,28 @@
     .dist-unit { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
 
     .sub-label { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
-    .chips-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-    .chip { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 7px 5px; font-size: 0.72rem; border-radius: 8px; text-align: center; }
+    .chips-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 11px; }
+    .chip { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 5px; font-size: 0.72rem; border-radius: 8px; text-align: center; }
     .chip.active { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: var(--accent); }
 
-    .addon-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .field-wrap label { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
     .addon-input {
-      width: 120px; background: #0b1120; border: 1px solid #334155; border-radius: 8px;
-      color: #fff; padding: 7px 10px; font-size: 0.9rem; font-weight: 700;
+      width: 100%; background: #0b1120; border: 1px solid #334155; border-radius: 8px;
+      color: #fff; padding: 8px 10px; font-size: 0.95rem; font-weight: 700;
       text-align: right; outline: none; font-variant-numeric: tabular-nums;
     }
 
     .fare-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: linear-gradient(135deg, #064e3b, #0f172a);
-      border: 1.5px solid var(--accent); border-radius: 13px; padding: 10px 12px; margin-bottom: 9px;
+      border: 1.5px solid var(--accent); border-radius: 13px; padding: 11px 12px; margin-bottom: 10px;
     }
     .fare-left { min-width: 0; }
     .fare-label { font-size: 0.65rem; font-weight: 700; color: #6ee7b7; letter-spacing: 0.04em; }
-    .fare-total { font-size: 1.85rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .fare-total { font-size: 1.9rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
     .fare-sub { font-size: 0.68rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fare-bar .btn-start { padding: 10px 18px; font-size: 0.84rem; flex-shrink: 0; }
+    .fare-bar .btn-start { padding: 10px 20px; font-size: 0.86rem; flex-shrink: 0; }
 
     .cash-row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 7px; }
     .cash-input {
@@ -137,14 +118,22 @@
       color: #fff; padding: 5px 8px; font-size: 0.82rem; font-weight: 700; outline: none;
     }
 
-    .log-list { max-height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .log-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .log-item {
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: #0b1120; border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px 9px; font-size: 0.76rem;
+      padding: 7px 9px; font-size: 0.76rem;
     }
+    .log-left { min-width: 0; flex: 1; }
     .log-meta { color: var(--muted); font-size: 0.66rem; }
-    .log-fare { font-weight: 800; color: #34d399; font-size: 0.86rem; }
+    .log-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .log-fare { font-weight: 800; color: #34d399; font-size: 0.88rem; text-align: right; }
+    .log-tip { font-size: 0.64rem; color: #fbbf24; font-weight: 700; text-align: right; }
+    .btn-del {
+      background: rgba(239, 68, 68, 0.14); color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 6px; padding: 4px 8px; font-size: 0.78rem; line-height: 1;
+    }
     .log-empty { text-align: center; color: var(--muted); font-size: 0.74rem; padding: 8px 0; }
 
     .toast {
@@ -164,30 +153,7 @@
     <span class="pill">Base ₱55</span>
   </div>
 
-  <div class="card">
-    <div class="card-top">
-      <span class="card-title">GPS Trip Meter</span>
-      <span id="gpsBadge" class="gps-badge">Ready</span>
-    </div>
-    <div class="metrics-row">
-      <div class="metric-box">
-        <div class="metric-label">DISTANCE</div>
-        <div id="gpsDist" class="metric-val green">0.00 km</div>
-      </div>
-      <div class="metric-box">
-        <div class="metric-label">TIMER</div>
-        <div id="gpsTimer" class="metric-val amber">00:00</div>
-      </div>
-    </div>
-    <div id="gpsMsg" class="gps-msg"></div>
-    <div id="wakeStatus" class="wake-line">Wake Lock: Off</div>
-    <div class="btn-row">
-      <button id="btnStartPause" class="btn-start">Start</button>
-      <button id="btnEnd" class="btn-end">End & Apply</button>
-      <button id="btnResetGps" class="btn-muted">Reset</button>
-    </div>
-  </div>
-
+  <!-- Distance, Pickup, Add-on & Tip -->
   <div class="card">
     <div class="dist-row">
       <button id="btnMinus" class="btn-step">−</button>
@@ -206,12 +172,19 @@
       <button class="chip" data-fee="40">5+ km (+₱40)</button>
     </div>
 
-    <div class="addon-row">
-      <span class="sub-label" style="margin: 0;">Add-on Fee (₱)</span>
-      <input id="customAddon" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
+    <div class="field-grid">
+      <div class="field-wrap">
+        <label for="customAddon">Add-on Fee (₱)</label>
+        <input id="customAddon" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
+      </div>
+      <div class="field-wrap">
+        <label for="tipInput">Customer Tip (₱)</label>
+        <input id="tipInput" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
+      </div>
     </div>
   </div>
 
+  <!-- Compact Total Fare Bar -->
   <div class="fare-bar">
     <div class="fare-left">
       <div class="fare-label" id="heroDistLabel">TOTAL FARE • 0.0 KM</div>
@@ -221,6 +194,7 @@
     <button id="btnSaveTrip" class="btn-start">Save</button>
   </div>
 
+  <!-- Change Calculator -->
   <div class="card">
     <div class="card-top">
       <span class="card-title">Change Calculator</span>
@@ -241,6 +215,7 @@
     </div>
   </div>
 
+  <!-- Daily Shift Log -->
   <div class="card">
     <div class="card-top">
       <span class="card-title">Shift Log</span>
@@ -277,26 +252,24 @@
       const TIER1_RATE = 10;
       const TIER2_RATE = 15;
       const STORAGE_KEY = 'fare_meter_simple_v3';
-      const GPS_KEY = 'fare_meter_active_gps_v1';
 
       const state = {
         distanceKm: 0,
         pickupFee: 0,
         customAddon: 0,
+        tip: 0,
         gasPrice: 63,
         kmPerL: 45,
         trips: []
       };
 
-      let watchId = null, timerId = null, gpsStatus = 'idle';
-      let gpsDistanceKm = 0, lastCoord = null, elapsedSec = 0, wakeLock = null;
-      let startTimestamp = null;
-
       const el = (id) => document.getElementById(id);
 
       function parseDecimal(val) {
         const cleaned = String(val ?? '').replace(/,/g, '.').replace(/[^0-9.]/g, '');
-        const num = parseFloat(cleaned);
+        const parts = cleaned.split('.');
+        const normalized = parts.length > 1 ? `${parts[0]}.${parts.slice(1).join('')}` : parts[0];
+        const num = parseFloat(normalized);
         return isNaN(num) ? 0 : num;
       }
 
@@ -319,39 +292,11 @@
         }));
       }
 
-      function saveGpsState() {
-        localStorage.setItem(GPS_KEY, JSON.stringify({
-          gpsStatus, gpsDistanceKm, lastCoord, elapsedSec, startTimestamp
-        }));
-      }
-
-      function restoreGpsState() {
-        try {
-          const saved = JSON.parse(localStorage.getItem(GPS_KEY) || 'null');
-          if (!saved || saved.gpsStatus === 'idle') return;
-          gpsDistanceKm = Number(saved.gpsDistanceKm) || 0;
-          lastCoord = saved.lastCoord || null;
-          elapsedSec = Number(saved.elapsedSec) || 0;
-          startTimestamp = saved.startTimestamp || null;
-
-          if (saved.gpsStatus === 'running') {
-            if (startTimestamp) {
-              elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
-            }
-            startGps(true);
-            showToast('Recovered active trip!');
-          } else if (saved.gpsStatus === 'paused') {
-            gpsStatus = 'paused';
-            updateGpsUI();
-          }
-        } catch {}
-      }
-
       function showToast(msg) {
         const t = el('toast');
         t.textContent = msg;
         t.style.display = 'block';
-        setTimeout(() => { t.style.display = 'none'; }, 2000);
+        setTimeout(() => { t.style.display = 'none'; }, 1800);
       }
 
       function calculateFare() {
@@ -363,20 +308,22 @@
         }
         const distFee = Math.round((t1 * TIER1_RATE) + (t2 * TIER2_RATE));
         const addonFee = Math.round(state.customAddon);
-        const total = Math.round(BASE_FARE + distFee + state.pickupFee + addonFee);
-        return { km, base: BASE_FARE, distFee, pickupFee: state.pickupFee, addonFee, total };
+        const tipFee = Math.round(state.tip);
+        const fare = Math.round(BASE_FARE + distFee + state.pickupFee + addonFee);
+        return { km, base: BASE_FARE, distFee, pickupFee: state.pickupFee, addonFee, tipFee, fare };
       }
 
       function renderFare(syncInput = false) {
         const f = calculateFare();
         if (syncInput) el('distInput').value = f.km > 0 ? String(Number(f.km.toFixed(2))) : '0';
         el('heroDistLabel').textContent = `TOTAL FARE • ${f.km.toFixed(1)} KM`;
-        el('heroFare').textContent = `₱${f.total}`;
+        el('heroFare').textContent = `₱${f.fare}`;
 
         const parts = [`Base ₱${f.base}`];
         if (f.distFee > 0) parts.push(`Dist +₱${f.distFee}`);
         if (f.pickupFee > 0) parts.push(`Pickup +₱${f.pickupFee}`);
         if (f.addonFee > 0) parts.push(`Add-on +₱${f.addonFee}`);
+        if (f.tipFee > 0) parts.push(`Tip +₱${f.tipFee}`);
         el('heroBreakdown').textContent = parts.join(' • ');
 
         updateChange();
@@ -393,7 +340,7 @@
           valEl.className = 'change-val green';
           return;
         }
-        const diff = Math.round(parseDecimal(raw) - f.total);
+        const diff = Math.round(parseDecimal(raw) - f.fare);
         if (diff >= 0) {
           lblEl.textContent = 'Change';
           valEl.textContent = `₱${diff}`;
@@ -407,7 +354,10 @@
 
       function renderShiftLog() {
         let totalKm = 0, gross = 0;
-        state.trips.forEach(t => { totalKm += t.km; gross += t.fare; });
+        state.trips.forEach(t => {
+          totalKm += Number(t.km) || 0;
+          gross += (Number(t.fare) || 0) + (Number(t.tip) || 0);
+        });
         const fuel = state.kmPerL > 0 ? (totalKm / state.kmPerL) * state.gasPrice : 0;
 
         el('sumTrips').textContent = state.trips.length;
@@ -420,222 +370,34 @@
           list.innerHTML = '<div class="log-empty">No trips saved today yet.</div>';
           return;
         }
-        list.innerHTML = state.trips.slice().reverse().map(t => {
+
+        // Render newest first, keeping real array index for deletion
+        list.innerHTML = state.trips.map((t, idx) => ({ t, idx })).reverse().map(({ t, idx }) => {
           const extras = [];
           if (t.pickupFee > 0) extras.push(`Pickup +₱${t.pickupFee}`);
           if (t.addonFee > 0) extras.push(`Add-on +₱${t.addonFee}`);
+          const tipHtml = (t.tip || 0) > 0 ? `<div class="log-tip">+₱${t.tip} tip</div>` : '';
           return `<div class="log-item">
-            <div>
-              <strong>${t.km.toFixed(1)} km</strong>
+            <div class="log-left">
+              <strong>${Number(t.km).toFixed(1)} km</strong>
               <div class="log-meta">${t.time}${extras.length ? ' • ' + extras.join(', ') : ''}</div>
             </div>
-            <div class="log-fare">₱${t.fare}</div>
+            <div class="log-right">
+              <div>
+                <div class="log-fare">₱${t.fare}</div>
+                ${tipHtml}
+              </div>
+              <button class="btn-del" data-idx="${idx}" aria-label="Delete trip">×</button>
+            </div>
           </div>`;
         }).join('');
       }
 
-      async function requestWakeLock() {
-        if (!('wakeLock' in navigator)) { el('wakeStatus').textContent = 'Wake Lock: Not supported'; return; }
-        try {
-          wakeLock = await navigator.wakeLock.request('screen');
-          el('wakeStatus').textContent = 'Wake Lock: Active';
-        } catch {
-          el('wakeStatus').textContent = 'Wake Lock: Unavailable';
-        }
-      }
-      async function releaseWakeLock() {
-        if (wakeLock) { try { await wakeLock.release(); } catch {} wakeLock = null; }
-        el('wakeStatus').textContent = 'Wake Lock: Off';
-      }
-
-      function haversineKm(lat1, lon1, lat2, lon2) {
-        const R = 6371;
-        const dLat = (lat2 - lat1) * Math.PI / 180;
-        const dLon = (lon2 - lon1) * Math.PI / 180;
-        const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      }
-      function formatTime(sec) {
-        return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-      }
-      function updateGpsUI() {
-        el('gpsDist').textContent = `${gpsDistanceKm.toFixed(2)} km`;
-        el('gpsTimer').textContent = formatTime(elapsedSec);
-        const badge = el('gpsBadge'), btn = el('btnStartPause');
-        if (gpsStatus === 'running') {
-          badge.textContent = 'Tracking'; badge.className = 'gps-badge active';
-          btn.textContent = 'Pause'; btn.className = 'btn-pause';
-        } else if (gpsStatus === 'paused') {
-          badge.textContent = 'Paused'; badge.className = 'gps-badge paused';
-          btn.textContent = 'Resume'; btn.className = 'btn-start';
-        } else {
-          badge.textContent = 'Ready'; badge.className = 'gps-badge';
-          btn.textContent = 'Start'; btn.className = 'btn-start';
-        }
-      }
-
-      function handlePosition(pos) {
-        if (gpsStatus !== 'running') return;
-        const { latitude, longitude, accuracy } = pos.coords;
-        if (accuracy > 60) return;
-        if (lastCoord) {
-          const d = haversineKm(lastCoord.lat, lastCoord.lon, latitude, longitude);
-          if (d >= 0.008 && d < 15) {
-            gpsDistanceKm += d;
-            el('gpsDist').textContent = `${gpsDistanceKm.toFixed(2)} km`;
-          }
-        }
-        lastCoord = { lat: latitude, lon: longitude };
-        saveGpsState();
-      }
-
-      function startGps(isResume = false) {
-        if (!navigator.geolocation) {
-          el('gpsMsg').textContent = 'GPS not supported in this browser.';
-          el('gpsMsg').style.display = 'block';
-          return;
-        }
-        el('gpsMsg').style.display = 'none';
-        gpsStatus = 'running';
-        // Shift startTimestamp so paused duration isn't counted
-        if (!isResume || !startTimestamp) {
-          startTimestamp = Date.now() - (elapsedSec * 1000);
-        }
-        requestWakeLock();
-        updateGpsUI();
-        saveGpsState();
-
-        clearInterval(timerId);
-        timerId = setInterval(() => {
-          elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
-          el('gpsTimer').textContent = formatTime(elapsedSec);
-        }, 1000);
-
-        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-        watchId = navigator.geolocation.watchPosition(
-          handlePosition,
-          (err) => {
-            el('gpsBadge').textContent = 'Error'; el('gpsBadge').className = 'gps-badge error';
-            el('gpsMsg').textContent = err.message || 'Location permission denied.';
-            el('gpsMsg').style.display = 'block';
-          },
-          { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
-        );
-      }
-
-      function pauseGps() {
-        if (gpsStatus === 'running' && startTimestamp) {
-          elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
-        }
-        gpsStatus = 'paused';
-        startTimestamp = null;
-        clearInterval(timerId);
-        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-        releaseWakeLock();
-        updateGpsUI();
-        saveGpsState();
-      }
-
-      function resetGps() {
-        clearInterval(timerId);
-        if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-        gpsStatus = 'idle';
-        gpsDistanceKm = 0;
-        elapsedSec = 0;
-        lastCoord = null;
-        startTimestamp = null;
-        localStorage.removeItem(GPS_KEY);
-        releaseWakeLock();
-        el('gpsMsg').style.display = 'none';
-        updateGpsUI();
-      }
-
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible' && gpsStatus === 'running') {
-          requestWakeLock();
-          if (startTimestamp) {
-            elapsedSec = Math.max(0, Math.floor((Date.now() - startTimestamp) / 1000));
-            el('gpsTimer').textContent = formatTime(elapsedSec);
-          }
-          navigator.geolocation.getCurrentPosition(handlePosition, () => {}, {
-            enableHighAccuracy: true, maximumAge: 0, timeout: 10000
-          });
-        }
-      });
-
-      el('btnStartPause').addEventListener('click', () => gpsStatus === 'running' ? pauseGps() : startGps());
-      el('btnEnd').addEventListener('click', () => {
-        if (gpsDistanceKm > 0) {
-          state.distanceKm = Number(gpsDistanceKm.toFixed(2));
-          renderFare(true);
-          showToast(`Applied ${state.distanceKm} km`);
-        }
-        resetGps();
-      });
-      el('btnResetGps').addEventListener('click', resetGps);
-
-      el('btnMinus').addEventListener('click', () => { state.distanceKm = Math.max(0, Number((state.distanceKm - 0.5).toFixed(2))); renderFare(true); });
-      el('btnPlus').addEventListener('click', () => { state.distanceKm = Number((state.distanceKm + 0.5).toFixed(2)); renderFare(true); });
-      el('distInput').addEventListener('input', (e) => { state.distanceKm = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
-      el('distInput').addEventListener('blur', () => renderFare(true));
-
-      document.querySelectorAll('#pickupChips .chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('#pickupChips .chip').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          state.pickupFee = parseInt(btn.dataset.fee, 10) || 0;
-          renderFare(false);
-        });
-      });
-
-      el('customAddon').addEventListener('input', (e) => {
-        state.customAddon = Math.max(0, parseDecimal(e.target.value));
-        renderFare(false);
-      });
-
-      el('btnSaveTrip').addEventListener('click', () => {
-        const f = calculateFare();
-        state.trips.push({
-          km: f.km,
-          pickupFee: f.pickupFee,
-          addonFee: f.addonFee,
-          fare: f.total,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-        });
-        saveState();
-        renderShiftLog();
-        showToast(`Saved ₱${f.total}`);
-      });
-
-      el('cashInput').addEventListener('input', updateChange);
-      document.querySelectorAll('.quick-cash button').forEach(btn => {
-        btn.addEventListener('click', () => {
-          el('cashInput').value = btn.dataset.cash === 'exact' ? calculateFare().total : btn.dataset.cash;
-          updateChange();
-        });
-      });
-
-      el('gasPrice').addEventListener('input', (e) => { state.gasPrice = Math.max(0, parseDecimal(e.target.value)); saveState(); renderShiftLog(); });
-      el('kmPerL').addEventListener('input', (e) => { state.kmPerL = Math.max(1, parseDecimal(e.target.value) || 1); saveState(); renderShiftLog(); });
-      el('btnResetShift').addEventListener('click', () => {
-        if (state.trips.length && confirm("Clear all trips from today's shift log?")) {
-          state.trips = []; saveState(); renderShiftLog();
-        }
-      });
-
-      loadState();
-      updateGpsUI();
-      renderFare(true);
-      renderShiftLog();
-      restoreGpsState();
-    })();
-  </script>
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js');
-    }
-  </script>
-</body>
-</html>
+      // Delete individual trip from log
+      el('logList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.btn-del');
+        if (!btn) return;
+        const idx = parseInt(btn.dataset.idx, 10);
+        if (isNaN(idx) || idx < 0 || idx >= state.trips.length) return;
+        if (confirm('Remove this trip from the log?')) {
+          state.trips
