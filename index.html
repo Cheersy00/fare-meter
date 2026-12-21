@@ -13,6 +13,8 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #10b981;
+      --blue: #38bdf8;
+      --warn: #f59e0b;
       --danger: #ef4444;
     }
 
@@ -43,10 +45,12 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 13px; padding: 12px; margin-bottom: 10px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
     .card-title { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .btn-group { display: flex; gap: 5px; }
 
     .green { color: #34d399; }
+    .blue { color: #38bdf8; }
     .amber { color: #fbbf24; }
     .red { color: #f87171; }
 
@@ -56,9 +60,11 @@
     }
     button:active { transform: scale(0.97); }
     .btn-start { background: var(--accent); color: #022c22; }
+    .btn-warn { background: var(--warn); color: #1c1917; }
     .btn-muted { background: #263348; color: #f1f5f9; }
+    .btn-xs { padding: 4px 8px; font-size: 0.66rem; border-radius: 7px; }
 
-    .dist-row { display: grid; grid-template-columns: 44px 1fr 44px; gap: 7px; align-items: center; margin-bottom: 11px; }
+    .dist-row { display: grid; grid-template-columns: 44px 1fr 44px; gap: 7px; align-items: center; margin-bottom: 10px; }
     .btn-step { background: #1e293b; color: #fff; font-size: 1.25rem; height: 42px; padding: 0; }
     .dist-wrap {
       display: flex; align-items: center; background: #0b1120;
@@ -70,17 +76,26 @@
     }
     .dist-unit { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
 
-    .sub-label { display: block; font-size: 0.68rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
-    .chips-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 11px; }
-    .chip { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 5px; font-size: 0.72rem; border-radius: 8px; text-align: center; }
+    .sub-label { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 700; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .chips-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+    .chip { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 7px 5px; font-size: 0.72rem; border-radius: 8px; text-align: center; }
     .chip.active { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: var(--accent); }
+    .chip.active-gcash { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; border-color: var(--blue); }
 
-    .field-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .field-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
     .field-wrap label { display: block; font-size: 0.62rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
     .addon-input {
       width: 100%; background: #0b1120; border: 1px solid #334155; border-radius: 8px;
       color: #fff; padding: 8px 7px; font-size: 0.92rem; font-weight: 700;
       text-align: right; outline: none; font-variant-numeric: tabular-nums;
+    }
+
+    .pay-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+
+    .edit-banner {
+      display: none; justify-content: space-between; align-items: center;
+      background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d; border-radius: 8px; padding: 6px 9px; font-size: 0.72rem; font-weight: 700; margin-bottom: 9px;
     }
 
     .fare-bar {
@@ -92,7 +107,7 @@
     .fare-label { font-size: 0.65rem; font-weight: 700; color: #6ee7b7; letter-spacing: 0.04em; }
     .fare-total { font-size: 1.9rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
     .fare-sub { font-size: 0.68rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .fare-bar .btn-start { padding: 10px 20px; font-size: 0.86rem; flex-shrink: 0; }
+    .fare-bar .btn-start, .fare-bar .btn-warn { padding: 10px 16px; font-size: 0.84rem; flex-shrink: 0; }
 
     .cash-row { display: grid; grid-template-columns: 1fr 110px; gap: 8px; align-items: center; margin-bottom: 7px; }
     .cash-input {
@@ -106,10 +121,11 @@
     .quick-cash { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
     .quick-cash button { background: #1e293b; color: #e2e8f0; font-size: 0.72rem; padding: 6px 2px; border-radius: 7px; border: 1px solid #334155; }
 
-    .shift-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    .shift-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 6px; }
+    .shift-subgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 8px; }
     .sum-box { background: #0b1120; border: 1px solid var(--border); border-radius: 8px; padding: 6px 2px; text-align: center; }
-    .sum-label { font-size: 0.58rem; color: var(--muted); font-weight: 700; }
-    .sum-val { font-size: 0.88rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
+    .sum-label { font-size: 0.56rem; color: var(--muted); font-weight: 700; letter-spacing: 0.02em; }
+    .sum-val { font-size: 0.86rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-top: 1px; }
 
     .gas-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 8px; }
     .mini-wrap label { display: block; font-size: 0.64rem; color: var(--muted); margin-bottom: 2px; font-weight: 600; }
@@ -118,21 +134,33 @@
       color: #fff; padding: 5px 8px; font-size: 0.82rem; font-weight: 700; outline: none;
     }
 
-    .log-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+    .log-list { max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
     .log-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       background: #0b1120; border: 1px solid var(--border); border-radius: 8px;
       padding: 7px 9px; font-size: 0.76rem;
     }
+    .log-item.editing { border-color: var(--warn); }
     .log-left { min-width: 0; flex: 1; }
-    .log-meta { color: var(--muted); font-size: 0.66rem; }
-    .log-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .log-fare { font-weight: 800; color: #34d399; font-size: 0.88rem; text-align: right; }
-    .log-tip { font-size: 0.64rem; color: #fbbf24; font-weight: 700; text-align: right; }
+    .log-top-line { display: flex; align-items: center; gap: 5px; }
+    .pay-tag {
+      font-size: 0.56rem; font-weight: 800; padding: 1px 5px; border-radius: 4px; text-transform: uppercase;
+    }
+    .pay-cash { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .pay-gcash { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+    .log-meta { color: var(--muted); font-size: 0.64rem; margin-top: 1px; }
+    .log-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .log-fare { font-weight: 800; color: #34d399; font-size: 0.86rem; text-align: right; }
+    .log-tip { font-size: 0.62rem; color: #fbbf24; font-weight: 700; text-align: right; }
+    .btn-edit {
+      background: rgba(245, 158, 11, 0.14); color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 6px; padding: 4px 7px; font-size: 0.74rem; line-height: 1;
+    }
     .btn-del {
       background: rgba(239, 68, 68, 0.14); color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 6px; padding: 4px 8px; font-size: 0.78rem; line-height: 1;
+      border-radius: 6px; padding: 4px 7px; font-size: 0.76rem; line-height: 1;
     }
     .log-empty { text-align: center; color: var(--muted); font-size: 0.74rem; padding: 8px 0; }
 
@@ -153,8 +181,18 @@
     <span class="pill">Base ₱55</span>
   </div>
 
-  <!-- Distance, Pickup, Add-on, Item Cost & Tip -->
+  <!-- Distance, Pickup, Add-on, Item Cost, Tip & Payment -->
   <div class="card">
+    <div class="card-top">
+      <span class="card-title">Trip Quote</span>
+      <button id="btnClearQuote" class="btn-muted btn-xs">Clear</button>
+    </div>
+
+    <div id="editBanner" class="edit-banner">
+      <span id="editBannerText">Editing trip</span>
+      <button id="btnCancelEdit" class="btn-muted btn-xs">Cancel</button>
+    </div>
+
     <div class="dist-row">
       <button id="btnMinus" class="btn-step">−</button>
       <div class="dist-wrap">
@@ -186,12 +224,18 @@
         <input id="tipInput" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
       </div>
     </div>
+
+    <span class="sub-label">Payment Method</span>
+    <div class="pay-row" id="payChips">
+      <button class="chip active" data-pay="cash">Cash</button>
+      <button class="chip" data-pay="gcash">GCash</button>
+    </div>
   </div>
 
   <!-- Compact Total Fare / Collect Bar -->
   <div class="fare-bar">
     <div class="fare-left">
-      <div class="fare-label" id="heroDistLabel">COLLECT • 0.0 KM</div>
+      <div class="fare-label" id="heroDistLabel">TOTAL FARE • 0.0 KM</div>
       <div class="fare-total" id="heroFare">₱55</div>
       <div class="fare-sub" id="heroBreakdown">Fare ₱55</div>
     </div>
@@ -223,14 +267,25 @@
   <div class="card">
     <div class="card-top">
       <span class="card-title">Shift Log</span>
-      <button id="btnResetShift" class="btn-muted" style="padding: 4px 8px; font-size: 0.68rem;">Reset Day</button>
+      <div class="btn-group">
+        <button id="btnCopySummary" class="btn-muted btn-xs">Copy Summary</button>
+        <button id="btnResetShift" class="btn-muted btn-xs">Reset Day</button>
+      </div>
     </div>
+
     <div class="shift-summary">
       <div class="sum-box"><div class="sum-label">TRIPS</div><div id="sumTrips" class="sum-val">0</div></div>
       <div class="sum-box"><div class="sum-label">KM</div><div id="sumKm" class="sum-val">0.0</div></div>
       <div class="sum-box"><div class="sum-label">GROSS</div><div id="sumGross" class="sum-val green">₱0</div></div>
       <div class="sum-box"><div class="sum-label">NET</div><div id="sumNet" class="sum-val green">₱0</div></div>
     </div>
+
+    <div class="shift-subgrid">
+      <div class="sum-box"><div class="sum-label">CASH IN</div><div id="sumCash" class="sum-val green">₱0</div></div>
+      <div class="sum-box"><div class="sum-label">GCASH IN</div><div id="sumGcash" class="sum-val blue">₱0</div></div>
+      <div class="sum-box"><div class="sum-label">ADVANCES</div><div id="sumAdvances" class="sum-val amber">₱0</div></div>
+    </div>
+
     <div class="gas-row">
       <div class="mini-wrap">
         <label for="gasPrice">Gas (₱/L)</label>
@@ -263,6 +318,8 @@
         customAddon: 0,
         itemCost: 0,
         tip: 0,
+        paymentMethod: 'cash',
+        editingIdx: null,
         gasPrice: 63,
         kmPerL: 45,
         trips: []
@@ -302,6 +359,71 @@
         t.textContent = msg;
         t.style.display = 'block';
         setTimeout(() => { t.style.display = 'none'; }, 1800);
+      }
+
+      function copyTextFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function setPickupUI(fee) {
+        document.querySelectorAll('#pickupChips .chip').forEach(b => {
+          b.classList.toggle('active', parseInt(b.dataset.fee, 10) === fee);
+        });
+      }
+
+      function setPaymentUI(method) {
+        state.paymentMethod = method === 'gcash' ? 'gcash' : 'cash';
+        document.querySelectorAll('#payChips .chip').forEach(b => {
+          b.classList.remove('active', 'active-gcash');
+          if (b.dataset.pay === state.paymentMethod) {
+            b.classList.add(state.paymentMethod === 'gcash' ? 'active-gcash' : 'active');
+          }
+        });
+      }
+
+      function setEditMode(idx) {
+        state.editingIdx = idx;
+        const banner = el('editBanner');
+        const saveBtn = el('btnSaveTrip');
+        if (idx === null) {
+          banner.style.display = 'none';
+          saveBtn.textContent = 'Save';
+          saveBtn.className = 'btn-start';
+        } else {
+          const trip = state.trips[idx];
+          el('editBannerText').textContent = `Editing ${trip ? trip.time : ''} trip`;
+          banner.style.display = 'flex';
+          saveBtn.textContent = 'Update';
+          saveBtn.className = 'btn-warn';
+        }
+        renderShiftLog();
+      }
+
+      function clearQuote() {
+        state.distanceKm = 0;
+        state.pickupFee = 0;
+        state.customAddon = 0;
+        state.itemCost = 0;
+        state.tip = 0;
+        el('distInput').value = '0';
+        el('customAddon').value = '';
+        el('itemCostInput').value = '';
+        el('tipInput').value = '';
+        el('cashInput').value = '';
+        setPickupUI(0);
+        setPaymentUI('cash');
+        if (state.editingIdx !== null) setEditMode(null);
+        renderFare(false);
       }
 
       function calculateFare() {
@@ -347,4 +469,256 @@
         if (raw === '') {
           lblEl.textContent = 'Change';
           valEl.textContent = '₱0';
-          valEl.className =
+          valEl.className = 'change-val green';
+          return;
+        }
+        const diff = Math.round(parseDecimal(raw) - f.collectTotal);
+        if (diff >= 0) {
+          lblEl.textContent = 'Change';
+          valEl.textContent = `₱${diff}`;
+          valEl.className = 'change-val green';
+        } else {
+          lblEl.textContent = 'Short';
+          valEl.textContent = `₱${Math.abs(diff)}`;
+          valEl.className = 'change-val red';
+        }
+      }
+
+      function getShiftStats() {
+        let totalKm = 0, gross = 0, totalTips = 0, totalAdvances = 0, cashIn = 0, gcashIn = 0;
+        state.trips.forEach(t => {
+          const fare = Number(t.fare) || 0;
+          const tip = Number(t.tip) || 0;
+          const item = Number(t.itemCost) || 0;
+          const collected = fare + tip + item;
+          totalKm += Number(t.km) || 0;
+          gross += fare + tip;
+          totalTips += tip;
+          totalAdvances += item;
+          if (t.paymentMethod === 'gcash') gcashIn += collected;
+          else cashIn += collected;
+        });
+        const fuel = state.kmPerL > 0 ? (totalKm / state.kmPerL) * state.gasPrice : 0;
+        const net = gross - fuel;
+        return { totalKm, gross, totalTips, totalAdvances, cashIn, gcashIn, fuel, net };
+      }
+
+      function renderShiftLog() {
+        const s = getShiftStats();
+
+        el('sumTrips').textContent = state.trips.length;
+        el('sumKm').textContent = s.totalKm.toFixed(1);
+        el('sumGross').textContent = `₱${Math.round(s.gross)}`;
+        el('sumNet').textContent = `₱${Math.round(s.net)}`;
+        el('sumCash').textContent = `₱${Math.round(s.cashIn)}`;
+        el('sumGcash').textContent = `₱${Math.round(s.gcashIn)}`;
+        el('sumAdvances').textContent = `₱${Math.round(s.totalAdvances)}`;
+
+        const list = el('logList');
+        if (!state.trips.length) {
+          list.innerHTML = '<div class="log-empty">No trips saved today yet.</div>';
+          return;
+        }
+
+        list.innerHTML = state.trips.map((t, idx) => ({ t, idx })).reverse().map(({ t, idx }) => {
+          const extras = [];
+          if (t.pickupFee > 0) extras.push(`Pickup +₱${t.pickupFee}`);
+          if (t.addonFee > 0) extras.push(`Add-on +₱${t.addonFee}`);
+          if ((t.itemCost || 0) > 0) extras.push(`Item ₱${t.itemCost}`);
+          const tipHtml = (t.tip || 0) > 0 ? `<div class="log-tip">+₱${t.tip} tip</div>` : '';
+          const payMethod = t.paymentMethod === 'gcash' ? 'gcash' : 'cash';
+          const payTag = `<span class="pay-tag ${payMethod === 'gcash' ? 'pay-gcash' : 'pay-cash'}">${payMethod}</span>`;
+          const editingClass = state.editingIdx === idx ? ' editing' : '';
+          return `<div class="log-item${editingClass}">
+            <div class="log-left">
+              <div class="log-top-line">
+                <strong>${Number(t.km).toFixed(1)} km</strong>
+                ${payTag}
+              </div>
+              <div class="log-meta">${t.time}${extras.length ? ' • ' + extras.join(', ') : ''}</div>
+            </div>
+            <div class="log-right">
+              <div>
+                <div class="log-fare">₱${t.fare}</div>
+                ${tipHtml}
+              </div>
+              <button class="btn-edit" data-idx="${idx}" aria-label="Edit trip">✎</button>
+              <button class="btn-del" data-idx="${idx}" aria-label="Delete trip">×</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      el('logList').addEventListener('click', (e) => {
+        const editBtn = e.target.closest('.btn-edit');
+        if (editBtn) {
+          const idx = parseInt(editBtn.dataset.idx, 10);
+          const trip = state.trips[idx];
+          if (!trip) return;
+          state.distanceKm = Number(trip.km) || 0;
+          state.pickupFee = Number(trip.pickupFee) || 0;
+          state.customAddon = Number(trip.addonFee) || 0;
+          state.itemCost = Number(trip.itemCost) || 0;
+          state.tip = Number(trip.tip) || 0;
+          el('distInput').value = state.distanceKm > 0 ? String(Number(state.distanceKm.toFixed(2))) : '0';
+          el('customAddon').value = state.customAddon > 0 ? String(state.customAddon) : '';
+          el('itemCostInput').value = state.itemCost > 0 ? String(state.itemCost) : '';
+          el('tipInput').value = state.tip > 0 ? String(state.tip) : '';
+          setPickupUI(state.pickupFee);
+          setPaymentUI(trip.paymentMethod || 'cash');
+          setEditMode(idx);
+          renderFare(false);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const delBtn = e.target.closest('.btn-del');
+        if (!delBtn) return;
+        const idx = parseInt(delBtn.dataset.idx, 10);
+        if (isNaN(idx) || idx < 0 || idx >= state.trips.length) return;
+        if (confirm('Remove this trip from the log?')) {
+          state.trips.splice(idx, 1);
+          if (state.editingIdx === idx) setEditMode(null);
+          else if (state.editingIdx !== null) {
+            if (idx < state.editingIdx) state.editingIdx--;
+            setEditMode(state.editingIdx);
+          }
+          saveState();
+          renderShiftLog();
+          showToast('Trip removed');
+        }
+      });
+
+      el('btnClearQuote').addEventListener('click', () => {
+        clearQuote();
+        showToast('Quote cleared');
+      });
+
+      el('btnCancelEdit').addEventListener('click', () => {
+        clearQuote();
+      });
+
+      el('btnMinus').addEventListener('click', () => { state.distanceKm = Math.max(0, Number((state.distanceKm - 0.5).toFixed(2))); renderFare(true); });
+      el('btnPlus').addEventListener('click', () => { state.distanceKm = Number((state.distanceKm + 0.5).toFixed(2)); renderFare(true); });
+      el('distInput').addEventListener('input', (e) => { state.distanceKm = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
+      el('distInput').addEventListener('blur', () => renderFare(true));
+
+      document.querySelectorAll('#pickupChips .chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.pickupFee = parseInt(btn.dataset.fee, 10) || 0;
+          setPickupUI(state.pickupFee);
+          renderFare(false);
+        });
+      });
+
+      document.querySelectorAll('#payChips .chip').forEach(btn => {
+        btn.addEventListener('click', () => setPaymentUI(btn.dataset.pay));
+      });
+
+      el('customAddon').addEventListener('input', (e) => { state.customAddon = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
+      el('itemCostInput').addEventListener('input', (e) => { state.itemCost = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
+      el('tipInput').addEventListener('input', (e) => { state.tip = Math.max(0, parseDecimal(e.target.value)); renderFare(false); });
+
+      el('btnSaveTrip').addEventListener('click', () => {
+        const f = calculateFare();
+        const wasEditing = state.editingIdx !== null;
+        const entry = {
+          km: f.km,
+          pickupFee: f.pickupFee,
+          addonFee: f.addonFee,
+          itemCost: f.itemCost,
+          fare: f.fare,
+          tip: f.tipFee,
+          paymentMethod: state.paymentMethod,
+          time: wasEditing
+            ? state.trips[state.editingIdx].time
+            : new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+
+        if (wasEditing) {
+          state.trips[state.editingIdx] = entry;
+          setEditMode(null);
+          showToast('Trip updated');
+        } else {
+          state.trips.push(entry);
+          showToast(f.tipFee > 0 ? `Saved ₱${f.fare} + ₱${f.tipFee} tip` : `Saved ₱${f.fare}`);
+        }
+
+        state.itemCost = 0;
+        state.tip = 0;
+        el('itemCostInput').value = '';
+        el('tipInput').value = '';
+        el('cashInput').value = '';
+        saveState();
+        renderShiftLog();
+        renderFare(false);
+      });
+
+      el('btnCopySummary').addEventListener('click', async () => {
+        if (!state.trips.length) { showToast('No trips to copy'); return; }
+        const s = getShiftStats();
+        const lines = [
+          `2-Wheel Shift Summary (${new Date().toLocaleDateString()})`,
+          `Trips: ${state.trips.length} | Distance: ${s.totalKm.toFixed(1)} km`,
+          `Gross (Fare + Tips): ₱${Math.round(s.gross)} (Tips: ₱${Math.round(s.totalTips)})`,
+          `Est. Fuel: ₱${Math.round(s.fuel)} | Net: ₱${Math.round(s.net)}`,
+          `Collected — Cash: ₱${Math.round(s.cashIn)} | GCash: ₱${Math.round(s.gcashIn)}`,
+          `Item Advances (included above): ₱${Math.round(s.totalAdvances)}`,
+          '---'
+        ];
+        state.trips.forEach((t, i) => {
+          const pay = t.paymentMethod === 'gcash' ? 'GCash' : 'Cash';
+          const parts = [`#${i + 1} ${t.time} | ${Number(t.km).toFixed(1)} km | Fare ₱${t.fare}`];
+          if ((t.tip || 0) > 0) parts.push(`Tip ₱${t.tip}`);
+          if ((t.itemCost || 0) > 0) parts.push(`Item ₱${t.itemCost}`);
+          parts.push(pay);
+          lines.push(parts.join(' | '));
+        });
+        const text = lines.join('\n');
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast('Summary copied!');
+            return;
+          }
+        } catch {}
+
+        if (copyTextFallback(text)) showToast('Summary copied!');
+        else showToast('Copy blocked by browser');
+      });
+
+      el('cashInput').addEventListener('input', updateChange);
+      document.querySelectorAll('.quick-cash button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          el('cashInput').value = btn.dataset.cash === 'exact' ? calculateFare().collectTotal : btn.dataset.cash;
+          updateChange();
+        });
+      });
+
+      el('gasPrice').addEventListener('input', (e) => { state.gasPrice = Math.max(0, parseDecimal(e.target.value)); saveState(); renderShiftLog(); });
+      el('kmPerL').addEventListener('input', (e) => { state.kmPerL = Math.max(1, parseDecimal(e.target.value) || 1); saveState(); renderShiftLog(); });
+
+      el('btnResetShift').addEventListener('click', () => {
+        if (state.trips.length && confirm("Clear all trips from today's shift log?")) {
+          state.trips = [];
+          if (state.editingIdx !== null) setEditMode(null);
+          saveState();
+          renderShiftLog();
+        }
+      });
+
+      window.addEventListener('pagehide', saveState);
+
+      loadState();
+      renderFare(true);
+      renderShiftLog();
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
