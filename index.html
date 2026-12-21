@@ -75,11 +75,11 @@
     .chip { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 5px; font-size: 0.72rem; border-radius: 8px; text-align: center; }
     .chip.active { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: var(--accent); }
 
-    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .field-wrap label { display: block; font-size: 0.66rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .field-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .field-wrap label { display: block; font-size: 0.62rem; color: var(--muted); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.03em; }
     .addon-input {
       width: 100%; background: #0b1120; border: 1px solid #334155; border-radius: 8px;
-      color: #fff; padding: 8px 10px; font-size: 0.95rem; font-weight: 700;
+      color: #fff; padding: 8px 7px; font-size: 0.92rem; font-weight: 700;
       text-align: right; outline: none; font-variant-numeric: tabular-nums;
     }
 
@@ -153,7 +153,7 @@
     <span class="pill">Base ₱55</span>
   </div>
 
-  <!-- Distance, Pickup, Add-on & Tip -->
+  <!-- Distance, Pickup, Add-on, Item Cost & Tip -->
   <div class="card">
     <div class="dist-row">
       <button id="btnMinus" class="btn-step">−</button>
@@ -172,24 +172,28 @@
       <button class="chip" data-fee="40">5+ km (+₱40)</button>
     </div>
 
-    <div class="field-grid">
+    <div class="field-grid-3">
       <div class="field-wrap">
-        <label for="customAddon">Add-on Fee (₱)</label>
+        <label for="customAddon">Add-on (₱)</label>
         <input id="customAddon" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
       </div>
       <div class="field-wrap">
-        <label for="tipInput">Customer Tip (₱)</label>
+        <label for="itemCostInput">Item Cost (₱)</label>
+        <input id="itemCostInput" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
+      </div>
+      <div class="field-wrap">
+        <label for="tipInput">Tip (₱)</label>
         <input id="tipInput" class="addon-input" type="text" inputmode="decimal" placeholder="0" />
       </div>
     </div>
   </div>
 
-  <!-- Compact Total Fare Bar -->
+  <!-- Compact Total Fare / Collect Bar -->
   <div class="fare-bar">
     <div class="fare-left">
-      <div class="fare-label" id="heroDistLabel">TOTAL FARE • 0.0 KM</div>
+      <div class="fare-label" id="heroDistLabel">COLLECT • 0.0 KM</div>
       <div class="fare-total" id="heroFare">₱55</div>
-      <div class="fare-sub" id="heroBreakdown">Base ₱55</div>
+      <div class="fare-sub" id="heroBreakdown">Fare ₱55</div>
     </div>
     <button id="btnSaveTrip" class="btn-start">Save</button>
   </div>
@@ -257,6 +261,7 @@
         distanceKm: 0,
         pickupFee: 0,
         customAddon: 0,
+        itemCost: 0,
         tip: 0,
         gasPrice: 63,
         kmPerL: 45,
@@ -308,19 +313,24 @@
         }
         const distFee = Math.round((t1 * TIER1_RATE) + (t2 * TIER2_RATE));
         const addonFee = Math.round(state.customAddon);
+        const itemCost = Math.round(state.itemCost);
         const tipFee = Math.round(state.tip);
         const fare = Math.round(BASE_FARE + distFee + state.pickupFee + addonFee);
-        return { km, base: BASE_FARE, distFee, pickupFee: state.pickupFee, addonFee, tipFee, fare };
+        const collectTotal = fare + itemCost;
+        return { km, base: BASE_FARE, distFee, pickupFee: state.pickupFee, addonFee, itemCost, tipFee, fare, collectTotal };
       }
 
       function renderFare(syncInput = false) {
         const f = calculateFare();
         if (syncInput) el('distInput').value = f.km > 0 ? String(Number(f.km.toFixed(2))) : '0';
-        el('heroDistLabel').textContent = `TOTAL FARE • ${f.km.toFixed(1)} KM`;
-        el('heroFare').textContent = `₱${f.fare}`;
 
-        const parts = [`Base ₱${f.base}`];
-        if (f.distFee > 0) parts.push(`Dist +₱${f.distFee}`);
+        el('heroDistLabel').textContent = f.itemCost > 0
+          ? `COLLECT (FARE + ITEM) • ${f.km.toFixed(1)} KM`
+          : `TOTAL FARE • ${f.km.toFixed(1)} KM`;
+        el('heroFare').textContent = `₱${f.collectTotal}`;
+
+        const parts = [`Fare ₱${f.fare}`];
+        if (f.itemCost > 0) parts.push(`Item ₱${f.itemCost}`);
         if (f.pickupFee > 0) parts.push(`Pickup +₱${f.pickupFee}`);
         if (f.addonFee > 0) parts.push(`Add-on +₱${f.addonFee}`);
         if (f.tipFee > 0) parts.push(`Tip +₱${f.tipFee}`);
@@ -337,67 +347,4 @@
         if (raw === '') {
           lblEl.textContent = 'Change';
           valEl.textContent = '₱0';
-          valEl.className = 'change-val green';
-          return;
-        }
-        const diff = Math.round(parseDecimal(raw) - f.fare);
-        if (diff >= 0) {
-          lblEl.textContent = 'Change';
-          valEl.textContent = `₱${diff}`;
-          valEl.className = 'change-val green';
-        } else {
-          lblEl.textContent = 'Short';
-          valEl.textContent = `₱${Math.abs(diff)}`;
-          valEl.className = 'change-val red';
-        }
-      }
-
-      function renderShiftLog() {
-        let totalKm = 0, gross = 0;
-        state.trips.forEach(t => {
-          totalKm += Number(t.km) || 0;
-          gross += (Number(t.fare) || 0) + (Number(t.tip) || 0);
-        });
-        const fuel = state.kmPerL > 0 ? (totalKm / state.kmPerL) * state.gasPrice : 0;
-
-        el('sumTrips').textContent = state.trips.length;
-        el('sumKm').textContent = totalKm.toFixed(1);
-        el('sumGross').textContent = `₱${Math.round(gross)}`;
-        el('sumNet').textContent = `₱${Math.round(gross - fuel)}`;
-
-        const list = el('logList');
-        if (!state.trips.length) {
-          list.innerHTML = '<div class="log-empty">No trips saved today yet.</div>';
-          return;
-        }
-
-        // Render newest first, keeping real array index for deletion
-        list.innerHTML = state.trips.map((t, idx) => ({ t, idx })).reverse().map(({ t, idx }) => {
-          const extras = [];
-          if (t.pickupFee > 0) extras.push(`Pickup +₱${t.pickupFee}`);
-          if (t.addonFee > 0) extras.push(`Add-on +₱${t.addonFee}`);
-          const tipHtml = (t.tip || 0) > 0 ? `<div class="log-tip">+₱${t.tip} tip</div>` : '';
-          return `<div class="log-item">
-            <div class="log-left">
-              <strong>${Number(t.km).toFixed(1)} km</strong>
-              <div class="log-meta">${t.time}${extras.length ? ' • ' + extras.join(', ') : ''}</div>
-            </div>
-            <div class="log-right">
-              <div>
-                <div class="log-fare">₱${t.fare}</div>
-                ${tipHtml}
-              </div>
-              <button class="btn-del" data-idx="${idx}" aria-label="Delete trip">×</button>
-            </div>
-          </div>`;
-        }).join('');
-      }
-
-      // Delete individual trip from log
-      el('logList').addEventListener('click', (e) => {
-        const btn = e.target.closest('.btn-del');
-        if (!btn) return;
-        const idx = parseInt(btn.dataset.idx, 10);
-        if (isNaN(idx) || idx < 0 || idx >= state.trips.length) return;
-        if (confirm('Remove this trip from the log?')) {
-          state.trips
+          valEl.className =
